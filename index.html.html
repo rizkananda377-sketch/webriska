@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Peminjaman Barang Sekolah - SMA 1 TARAKAN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1e88e5;
+            --secondary-color: #0d47a1;
+            --accent-color: #ff9800;
+            --light-color: #f5f7fa;
+            --dark-color: #333;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --danger-color: #f44336;
+        }
+        
+        body {
+            background-color: pink;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 22px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav a.active {
+            color: var(--primary-color);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 136, 229, 0.9), rgba(13, 71, 161, 0.9)), url('OIP.webp');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-hero {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background-color: #e68900;
+        }
+        
+        /* Features Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            color: var(--secondary-color);
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(30, 136, 229, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        /* Items Section */
+        .items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .item-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .item-img {
+            height: 180px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 3rem;
+        }
+        
+        .item-info {
+            padding: 20px;
+        }
+
+        .item-info h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .item-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .status-available {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+        
+        .status-borrowed {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: var(--warning-color);
+        }
+        
+        /* Form Section */
+        .form-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .form-section h2 {
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: pink;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+        
+        /* Registration Section */
+        .registration-info {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .user-list {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .user-list h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        #registeredUsersList {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .user-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .user-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">SMA</div>
+                    <div class="logo-text">
+                        <h1>SMA 1 TARAKAN</h1>
+                        <p>Sistem Peminjaman Barang Sekolah</p>
+                    </div>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="active">Beranda</a></li>
+                        <li><a href="#items">Barang</a></li>
+                        <li><a href="#borrow">Pinjam</a></li>
+                        <li><a href="#registered">Anggota</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">Masuk</button>
+                    <button class="btn btn-primary" id="registerBtn">Daftar</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Pinjam Barang Sekolah dengan Mudah</h2>
+            <p>Sistem peminjaman barang sekolah online untuk SMA. Pinjam peralatan laboratorium, alat olahraga, buku perpustakaan, dan barang sekolah lainnya dengan cepat dan terorganisir.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-hero btn-accent" id="borrowNowBtn">Pinjam Sekarang</button>
+                <button class="btn btn-hero btn-outline" id="viewItemsBtn">Lihat Barang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <div class="container">
+        <div class="section-title">
+            <h2>Mengapa Meminjam di SMA 1 TARAKAN?</h2>
+            <p>Sistem peminjaman barang sekolah yang dirancang untuk kemudahan siswa dan guru</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Proses Cepat</h3>
+                <p>Pinjam barang dengan proses yang cepat dan mudah melalui sistem online. Tidak perlu menunggu lama.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Terjadwal</h3>
+                <p>Atur jadwal peminjaman dengan baik untuk menghindari konflik peminjaman barang.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3>Notifikasi</h3>
+                <p>Dapatkan notifikasi pengingat pengembalian barang melalui email atau SMS.</p>
+            </div>
+        </div>
+        
+        <!-- Available Items Section -->
+        <div class="section-title" id="items">
+            <h2>Barang yang Tersedia</h2>
+            <p>Berbagai barang sekolah yang bisa dipinjam oleh siswa dan guru</p>
+        </div>
+        
+        <div class="items">
+            <div class="item-card">
+                <div class="item-img" style="background-color: #e3f2fd;">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Mikroskop</h3>
+                    <span class="item-status status-available">Tersedia (5)</span>
+                    <p>Alat laboratorium biologi untuk mengamati objek kecil.</p>
+                </div>
+            </div>
+            
+            <div class="item-card">
+                <div class="item-img" style="background-color: #f3e5f5;">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Laptop</h3>
+                    <span class="item-status status-available">Tersedia (3)</span>
+                    <p>Laptop untuk presentasi dan tugas sekolah.</p>
+                </div>
+            </div>
+            
+            <div class="item-card">
+                <div class="item-img" style="background-color: #e8f5e9;">
+                    <i class="fas fa-basketball-ball"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Bola Basket</h3>
+                    <span class="item-status status-borrowed">Dipinjam (2)</span>
+                    <p>Bola basket untuk pelajaran olahraga.</p>
+                </div>
+            </div>
+            
+            <div class="item-card">
+                <div class="item-img" style="background-color: #fff3e0;">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="item-info">
+                    <h3>Kamus Inggris</h3>
+                    <span class="item-status status-available">Tersedia (8)</span>
+                    <p>Kamus bahasa Inggris untuk pembelajaran.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Registration Info -->
+        <div class="registration-info">
+            <h3>Perhatian!</h3>
+            <p>Untuk meminjam barang, Anda harus terdaftar sebagai anggota terlebih dahulu. Klik tombol <strong>"Daftar"</strong> di atas untuk mendaftar.</p>
+        </div>
+        
+        <!-- Borrow Form Section -->
+        <div class="section-title" id="borrow">
+            <h2>Formulir Peminjaman</h2>
+            <p>Isi formulir berikut untuk meminjam barang sekolah (Hanya untuk anggota terdaftar)</p>
+        </div>
+        
+        <div class="form-section">
+            <h2>Pinjam Barang Sekolah</h2>
+            <form id="borrowForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" class="form-control" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nis">NIS / NIP</label>
+                        <input type="text" id="nis" class="form-control" placeholder="Masukkan NIS atau NIP" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="Masukkan email aktif" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Masukkan nomor telepon" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item">Barang yang Dipinjam</label>
+                    <select id="item" class="form-control" required>
+                        <option value="">Pilih barang yang ingin dipinjam</option>
+                        <option value="microscope">Mikroskop</option>
+                        <option value="laptop">Laptop</option>
+                        <option value="basketball">Bola Basket</option>
+                        <option value="dictionary">Kamus Inggris</option>
+                        <option value="projector">Proyektor</option>
+                        <option value="calculator">Kalkulator Ilmiah</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="borrowDate">Tanggal Pinjam</label>
+                        <input type="date" id="borrowDate" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="returnDate">Tanggal Kembali</label>
+                        <input type="date" id="returnDate" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="purpose">Tujuan Peminjaman</label>
+                    <textarea id="purpose" class="form-control" rows="4" placeholder="Jelaskan tujuan peminjaman barang" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">Ajukan Peminjaman</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Registered Users Section -->
+        <div class="section-title" id="registered">
+            <h2>Anggota Terdaftar</h2>
+            <p>Daftar anggota yang sudah terdaftar di sistem peminjaman</p>
+        </div>
+        
+        <div class="user-list">
+            <h3>Anggota Terdaftar</h3>
+            <div id="registeredUsersList">
+                <!-- Daftar pengguna akan ditampilkan di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SMASA</h3>
+                    <p>Sistem Peminjaman Barang Sekolah SMA. Memudahkan siswa dan guru dalam meminjam berbagai barang sekolah dengan sistem yang terorganisir.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Tautan Cepat</h3>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#items">Barang Tersedia</a></li>
+                        <li><a href="#borrow">Formulir Pinjam</a></li>
+                        <li><a href="#registered">Anggota</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak Kami</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Dewantara, Kota Tarakan</li>
+                        <li><i class="fas fa-phone"></i> 089510846085</li>
+                        <li><i class="fas fa-envelope"></i> peminjamanbarang@smasatarakan.sch.id</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 SMA 1 TARAKAN - Sistem Peminjaman Barang Sekolah. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registrationModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeRegistrationModal">&times;</span>
+            <h2>Pendaftaran Anggota</h2>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="regName">Nama Lengkap</label>
+                    <input type="text" id="regName" class="form-control" placeholder="Masukkan nama lengkap" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regNis">NIS / NIP</label>
+                    <input type="text" id="regNis" class="form-control" placeholder="Masukkan NIS atau NIP" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="Masukkan email aktif" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPhone">Nomor Telepon</label>
+                    <input type="tel" id="regPhone" class="form-control" placeholder="Masukkan nomor telepon" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regRole">Status</label>
+                    <select id="regRole" class="form-control" required>
+                        <option value="">Pilih status</option>
+                        <option value="siswa">Siswa</option>
+                        <option value="guru">Guru</option>
+                        <option value="staf">Staf Sekolah</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regClass">Kelas / Jabatan</label>
+                    <input type="text" id="regClass" class="form-control" placeholder="Contoh: XII IPA 1 atau Guru Matematika">
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">Daftar Sekarang</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data pengguna terdaftar (disimpan di localStorage)
+        let registeredUsers = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+        
+        // Fungsi untuk menampilkan pengguna terdaftar
+        function displayRegisteredUsers() {
+            const usersList = document.getElementById('registeredUsersList');
+            usersList.innerHTML = '';
+            
+            if (registeredUsers.length === 0) {
+                usersList.innerHTML = '<p>Belum ada anggota terdaftar.</p>';
+                return;
+            }
+            
+            registeredUsers.forEach((user, index) => {
+                const userDiv = document.createElement('div');
+                userDiv.className = 'user-item';
+                userDiv.innerHTML = `
+                    <div>
+                        <strong>${user.name}</strong><br>
+                        <small>${user.nis} | ${user.role} | ${user.class}</small>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline" onclick="useUserData(${index})" style="padding: 5px 10px; font-size: 0.8rem;">Gunakan</button>
+                    </div>
+                `;
+                usersList.appendChild(userDiv);
+            });
+        }
+        
+        // Fungsi untuk menggunakan data pengguna yang sudah terdaftar
+        function useUserData(index) {
+            const user = registeredUsers[index];
+            document.getElementById('name').value = user.name;
+            document.getElementById('nis').value = user.nis;
+            document.getElementById('email').value = user.email;
+            document.getElementById('phone').value = user.phone;
+            
+            // Scroll ke formulir peminjaman
+            window.scrollTo({
+                top: document.getElementById('borrow').offsetTop - 80,
+                behavior: 'smooth'
+            });
+            
+            alert(`Data ${user.name} telah dimasukkan ke formulir peminjaman.`);
+        }
+        
+        // Validasi apakah pengguna terdaftar sebelum meminjam
+        function isUserRegistered(name, nis) {
+            return registeredUsers.some(user => 
+                user.name.toLowerCase() === name.toLowerCase() && 
+                user.nis === nis
+            );
+        }
+        
+        // Form submission peminjaman
+        document.getElementById('borrowForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const nis = document.getElementById('nis').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const item = document.getElementById('item').value;
+            const borrowDate = document.getElementById('borrowDate').value;
+            const returnDate = document.getElementById('returnDate').value;
+            
+            // Validasi apakah pengguna terdaftar
+            if (!isUserRegistered(name, nis)) {
+                alert('Maaf, Anda belum terdaftar sebagai anggota. Silakan daftar terlebih dahulu sebelum meminjam barang.');
+                document.getElementById('registerBtn').click();
+                return;
+            }
+            
+            // Validasi tanggal
+            const today = new Date();
+            const selectedBorrowDate = new Date(borrowDate);
+            const selectedReturnDate = new Date(returnDate);
+            
+            if (selectedBorrowDate < today) {
+                alert('Tanggal pinjam tidak boleh kurang dari hari ini.');
+                return;
+            }
+            
+            if (selectedReturnDate <= selectedBorrowDate) {
+                alert('Tanggal kembali harus lebih besar dari tanggal pinjam.');
+                return;
+            }
+            
+            // Show success message
+            alert(`Terima kasih ${name}! Pengajuan peminjaman barang "${item}" berhasil dikirim. Kami akan menghubungi Anda melalui email ${email} untuk konfirmasi.`);
+            
+            // Reset form
+            document.getElementById('borrowForm').reset();
+            
+            // Set default dates
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('borrowDate').valueAsDate = tomorrow;
+            
+            const nextWeek = new Date();
+            nextWeek.setDate(nextWeek.getDate() + 7);
+            document.getElementById('returnDate').valueAsDate = nextWeek;
+        });
+        
+        // Form submission pendaftaran
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('regName').value;
+            const nis = document.getElementById('regNis').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const role = document.getElementById('regRole').value;
+            const userClass = document.getElementById('regClass').value;
+            
+            // Cek apakah sudah terdaftar
+            if (registeredUsers.some(user => user.nis === nis)) {
+                alert('NIS/NIP ini sudah terdaftar. Silakan gunakan data yang sudah ada.');
+                closeRegistrationModal();
+                return;
+            }
+            
+            // Tambahkan pengguna baru
+            const newUser = {
+                name: name,
+                nis: nis,
+                email: email,
+                phone: phone,
+                role: role,
+                class: userClass,
+                registrationDate: new Date().toLocaleDateString('id-ID')
+            };
+            
+            registeredUsers.push(newUser);
+            
+            // Simpan ke localStorage
+            localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+            
+            // Tampilkan pengguna terdaftar
+            displayRegisteredUsers();
+            
+            // Show success message
+            alert(`Selamat ${name}! Pendaftaran berhasil. Sekarang Anda dapat meminjam barang.`);
+            
+            // Close modal
+            closeRegistrationModal();
+            
+            // Isi formulir peminjaman dengan data yang baru didaftarkan
+            document.getElementById('name').value = name;
+            document.getElementById('nis').value = nis;
+            document.getElementById('email').value = email;
+            document.getElementById('phone').value = phone;
+            
+            // Scroll ke formulir peminjaman
+            window.scrollTo({
+                top: document.getElementById('borrow').offsetTop - 80,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Modal functions
+        const registrationModal = document.getElementById('registrationModal');
+        const registerBtn = document.getElementById('registerBtn');
+        const closeRegistrationModalBtn = document.getElementById('closeRegistrationModal');
+        const loginBtn = document.getElementById('loginBtn');
+        
+        function openRegistrationModal() {
+            registrationModal.style.display = 'flex';
+        }
+        
+        function closeRegistrationModal() {
+            registrationModal.style.display = 'none';
+            document.getElementById('registrationForm').reset();
+        }
+        
+        registerBtn.addEventListener('click', openRegistrationModal);
+        closeRegistrationModalBtn.addEventListener('click', closeRegistrationModal);
+        loginBtn.addEventListener('click', function() {
+            alert('Fitur login sedang dalam pengembangan. Silakan daftar terlebih dahulu.');
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === registrationModal) {
+                closeRegistrationModal();
+            }
+        });
+        
+        // Set default dates
+        window.onload = function() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('borrowDate').valueAsDate = tomorrow;
+            document.getElementById('borrowDate').min = new Date().toISOString().split('T')[0];
+            
+            const nextWeek = new Date();
+            nextWeek.setDate(nextWeek.getDate() + 7);
+            document.getElementById('returnDate').valueAsDate = nextWeek;
+            document.getElementById('returnDate').min = tomorrow.toISOString().split('T')[0];
+            
+            // Tampilkan pengguna terdaftar
+            displayRegisteredUsers();
+        };
+        
+        // Update return date min when borrow date changes
+        document.getElementById('borrowDate').addEventListener('change', function() {
+            const borrowDate = new Date(this.value);
+            const minReturnDate = new Date(borrowDate);
+            minReturnDate.setDate(minReturnDate.getDate() + 1);
+            document.getElementById('returnDate').min = minReturnDate.toISOString().split('T')[0];
+            
+            // If current return date is earlier than new min, update it
+            const currentReturnDate = new Date(document.getElementById('returnDate').value);
+            if (currentReturnDate < minReturnDate) {
+                const defaultReturn = new Date(minReturnDate);
+                defaultReturn.setDate(defaultReturn.getDate() + 6);
+                document.getElementById('returnDate').valueAsDate = defaultReturn;
+            }
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all nav links
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Button click handlers
+        document.getElementById('borrowNowBtn').addEventListener('click', function() {
+            window.scrollTo({
+                top: document.getElementById('borrow').offsetTop - 80,
+                behavior: 'smooth'
+            });
+        });
+        
+        document.getElementById('viewItemsBtn').addEventListener('click', function() {
+            window.scrollTo({
+                top: document.getElementById('items').offsetTop - 80,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
